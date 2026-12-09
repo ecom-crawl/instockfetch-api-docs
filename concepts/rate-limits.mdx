@@ -1,0 +1,19 @@
+---
+title: "Rate limits"
+description: "Bound concurrency and handle throttling."
+---
+
+Limits are shared across all API keys in a workspace:
+
+| Plan | Data requests per minute | Concurrent data requests |
+| --- | ---: | ---: |
+| Basic | 10 | 1 |
+| Starter | 60 | 5 |
+| Growth | 60 | 5 |
+| Scale | 60 | 5 |
+
+Multiple keys do not multiply these limits. Usage and request history share a separate account limit.
+
+HTTP 429 indicates a workspace rate, concurrency, or quota limit. Shared data-source capacity can also return HTTP 503. Failed requests consume zero units. Honor `Retry-After` when returned; its value is the number of seconds to wait. Use bounded backoff with jitter for transient failures; do not retry authentication errors, invalid inputs, or exhausted quota indefinitely.
+
+Record the `X-Request-Id` response header when contacting support.

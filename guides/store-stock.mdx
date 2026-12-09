@@ -1,0 +1,17 @@
+---
+title: "Check local store stock"
+description: "Find nearby stores that have a product available."
+---
+
+```bash
+curl --fail-with-body --get 'https://instockfetch.com/v1/availability/1006979448' \
+  --data-urlencode 'zip=55403' \
+  --data-urlencode 'limit=10' \
+  -H "Authorization: Bearer $INSTOCKFETCH_API_KEY"
+```
+
+The response lists up to `limit` nearby stores (maximum 20) with their stock status and estimated quantity. Use a child TCIN for products with variations.
+
+Quantities are available-to-promise estimates capped at 10 per store. Present them as "about" or "up to" figures, and tell users to confirm with the store before travelling. Stock data is cached for up to 15 minutes, so checking more often than that returns the same observation and still consumes a request.
+
+Find store IDs and addresses with [`GET /v1/stores`](/api-reference/stores).

@@ -1,0 +1,155 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "InStockFetch",
+  "theme": "almond",
+  "colors": {
+    "primary": "#C8102E",
+    "light": "#F0566B",
+    "dark": "#A00D25"
+  },
+  "logo": {
+    "light": "/logo/instockfetch-light.svg",
+    "dark": "/logo/instockfetch-dark.svg",
+    "href": "https://instockfetch.com"
+  },
+  "favicon": "/instockfetch-icon.svg",
+  "fonts": {
+    "family": "Inter"
+  },
+  "background": {
+    "color": {
+      "light": "#FFFBFB",
+      "dark": "#1F1416"
+    }
+  },
+  "api": {
+    "openapi": "openapi.json",
+    "playground": {
+      "display": "interactive"
+    },
+    "examples": {
+      "languages": [
+        "curl",
+        "python",
+        "javascript"
+      ],
+      "defaults": "required",
+      "prefill": true,
+      "autogenerate": true
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "icon": "book-open",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "index",
+              "introduction",
+              "quickstart",
+              "authentication"
+            ]
+          },
+          {
+            "group": "Core concepts",
+            "pages": [
+              "concepts/interfaces",
+              "concepts/market-and-stores",
+              "concepts/data-quality",
+              "concepts/pagination",
+              "concepts/units-and-billing",
+              "concepts/rate-limits",
+              "concepts/errors"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/store-stock",
+              "guides/price-monitoring",
+              "guides/product-research",
+              "guides/bulk-lookups",
+              "guides/ai-agents"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API reference",
+        "icon": "code",
+        "groups": [
+          {
+            "group": "Products",
+            "pages": [
+              "api-reference/search",
+              "api-reference/category",
+              "api-reference/categories",
+              "api-reference/autocomplete",
+              "api-reference/product",
+              "api-reference/reviews",
+              "api-reference/questions"
+            ]
+          },
+          {
+            "group": "Stores and stock",
+            "pages": [
+              "api-reference/availability",
+              "api-reference/stores",
+              "api-reference/store"
+            ]
+          },
+          {
+            "group": "Account and availability",
+            "pages": [
+              "api-reference/capabilities",
+              "api-reference/usage",
+              "api-reference/requests"
+            ]
+          },
+          {
+            "group": "Bulk lookups",
+            "pages": [
+              "api-reference/start-bulk",
+              "api-reference/bulk-results",
+              "api-reference/cancel-bulk",
+              "api-reference/download-bulk",
+              "api-reference/bulk-stream"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Status",
+        "href": "https://instockfetch.com/status"
+      },
+      {
+        "label": "Support",
+        "href": "https://instockfetch.com/contact"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Get API key",
+      "href": "https://instockfetch.com/auth/login?next=/dashboard"
+    }
+  },
+  "footer": {
+    "socials": {
+      "website": "https://instockfetch.com",
+      "github": "https://github.com/ecom-crawl"
+    }
+  },
+  "description": "Search Target products, read prices and product details, and check local store stock with REST and MCP.",
+  "seo": {
+    "metatags": {
+      "canonical": "https://instockfetch.com/docs"
+    }
+  }
+}

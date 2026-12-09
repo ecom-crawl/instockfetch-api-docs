@@ -1,0 +1,24 @@
+---
+title: "Authentication"
+description: "Authenticate with a server-side InStockFetch API key."
+---
+
+Send one credential header on authenticated requests:
+
+```http
+Authorization: Bearer YOUR_INSTOCKFETCH_API_KEY
+```
+
+`API-KEY`, `INSTOCKFETCH-API-KEY`, and `X-API-KEY` are also accepted. Use exactly one header; conflicting credentials are rejected. Never put keys in URLs, prompts, logs, or public source code.
+
+Keys belong to a workspace and share its quota and rate limits. Create and revoke keys in the [dashboard](https://instockfetch.com/dashboard). `/v1/capabilities` and the [OpenAPI document](https://instockfetch.com/api/v1/openapi.json) are public.
+
+## Retry a data request safely
+
+Set an `Idempotency-Key` of 1 to 128 visible ASCII characters for a single logical REST data operation. Reuse that key only when retrying the same inputs. A successful replay consumes no additional quota. Reusing it for different inputs returns HTTP 409, and so does retrying while the original request is still running. Use a new key for a new observation, page, or lookup.
+
+## Browser access and CORS
+
+Keep your InStockFetch API key on your server. For a browser-based app, call your own backend rather than exposing a workspace key in frontend code.
+
+InStockFetch supports CORS only for explicitly allowed origins. Arbitrary third-party browser origins do not receive an `Access-Control-Allow-Origin` header. CORS permission does not replace API-key authentication.

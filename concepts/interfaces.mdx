@@ -1,0 +1,10 @@
+---
+title: "REST and MCP"
+description: "Choose the interface that fits your application."
+---
+
+REST supports product search, category browsing, product details, reviews, questions, store lookup, store stock, account usage, request history, and bulk lookups. The [OpenAPI document](https://instockfetch.com/api/v1/openapi.json) defines the public contract.
+
+The hosted [MCP server](/guides/ai-agents) exposes `search_target_products`, `browse_target_category`, `get_target_product`, `check_target_store_stock`, `get_target_product_reviews`, and `find_target_stores`. Both interfaces share workspace usage and limits.
+
+GraphQL, webhooks, account login, carts, checkout, orders, and price history are not supported.

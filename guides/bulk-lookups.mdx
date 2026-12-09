@@ -1,0 +1,28 @@
+---
+title: "Bulk lookups"
+description: "Look up to 20 keywords or TCINs at once."
+---
+
+## Background job
+
+```bash
+curl --fail-with-body 'https://instockfetch.com/v1/bulk' \
+  -H "Authorization: Bearer $INSTOCKFETCH_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{"operation":"availability","items":["1006979448","90081281"],"zip":"55403"}'
+```
+
+`operation` is `search` (keywords), `product`, or `availability` (TCINs). `zip` is required for `availability`. Each successful item consumes one request; failures consume zero.
+
+The response includes a `jobId`. Poll [`GET /v1/bulk/{jobId}`](/api-reference/bulk-results) for progress and results, download them with [`GET /v1/bulk/{jobId}/download.csv`](/api-reference/download-bulk), or cancel with [`DELETE /v1/bulk/{jobId}`](/api-reference/cancel-bulk). An in-flight item may still finish and be charged. One bulk job may be active per workspace, and results expire at `expiresAt`. Do not blindly resubmit after an ambiguous network failure; check the existing job first.
+
+## Streaming
+
+```bash
+curl --fail-with-body --no-buffer 'https://instockfetch.com/api/bulk-search' \
+  -H "Authorization: Bearer $INSTOCKFETCH_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{"operation":"search","items":["pokemon cards","lego star wars"]}'
+```
+
+The server emits SSE `progress`, `result`, `error`, and `complete` events. Parse events individually: HTTP 200 opens the stream and does not guarantee every item succeeded. After a disconnect, do not resubmit the whole batch automatically.

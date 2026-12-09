@@ -1,0 +1,19 @@
+---
+title: "Build with Target product and stock data"
+description: "InStockFetch gives developers and agents Target product, price, and store stock data."
+---
+
+InStockFetch lets you search Target products, browse categories, read product details, reviews, and questions, find stores, and check local stock. Use REST from your application or connect an AI agent through MCP.
+
+<CardGroup cols={2}>
+<Card title="Make your first request" icon="bolt" href="/quickstart">Get an API key and search products.</Card>
+<Card title="Connect an AI agent" icon="robot" href="/guides/ai-agents">Configure the hosted MCP server or install the agent skill.</Card>
+<Card title="Explore the API" icon="code" href="/api-reference/search">Search, product, stock, store, bulk, and account endpoints.</Card>
+<Card title="Use runnable examples" icon="github" href="https://github.com/ecom-crawl/instockfetch-api-examples">cURL, JavaScript, Python, and Go examples.</Card>
+</CardGroup>
+
+<Warning>
+Store quantities are Target's available-to-promise estimates, capped at 10 per store. They are not a shelf count or a reservation. Read [data quality](/concepts/data-quality) before building alerts or stock reports.
+</Warning>
+
+The API base URL is `https://instockfetch.com`. Check [capabilities](https://instockfetch.com/v1/capabilities) for current endpoints and limits, and [status](https://instockfetch.com/status) for service health. InStockFetch is independent and is not affiliated with Target Corporation.

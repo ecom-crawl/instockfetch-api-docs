@@ -1,0 +1,40 @@
+---
+title: "Quickstart"
+description: "Search Target products and check store stock in two requests."
+---
+
+## Create an API key
+
+[Sign in to InStockFetch](https://instockfetch.com/auth/login?next=/dashboard), open **API keys**, and create a key. Keep it on your server and load it through an environment variable. Do not commit it to Git or embed it in frontend code.
+
+```bash
+export INSTOCKFETCH_API_KEY="YOUR_INSTOCKFETCH_API_KEY"
+curl --fail-with-body --get 'https://instockfetch.com/v1/search' \
+  --data-urlencode 'q=pokemon cards' \
+  --data-urlencode 'zip=55403' \
+  -H "Authorization: Bearer $INSTOCKFETCH_API_KEY" \
+  -H 'Idempotency-Key: replace-with-a-unique-operation-id'
+```
+
+A successful response contains products with their TCIN (Target's item number), price, and availability context. This request consumes one monthly request, even if it returns fewer than 24 products or an empty successful result. Errors consume zero.
+
+## Check store stock
+
+Take a `tcin` from the results and check nearby stores:
+
+```bash
+curl --fail-with-body --get 'https://instockfetch.com/v1/availability/1006979448' \
+  --data-urlencode 'zip=55403' \
+  -H "Authorization: Bearer $INSTOCKFETCH_API_KEY"
+```
+
+Each stock check is a separate charged request. Use `GET /v1/product/{tcin}` for full product details.
+
+## Check remaining quota
+
+```bash
+curl --fail-with-body 'https://instockfetch.com/usage' \
+  -H "Authorization: Bearer $INSTOCKFETCH_API_KEY"
+```
+
+Usage lookups consume no monthly requests. See [authentication](/authentication), [pagination](/concepts/pagination), and the [examples repository](https://github.com/ecom-crawl/instockfetch-api-examples).

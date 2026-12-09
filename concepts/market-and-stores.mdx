@@ -1,0 +1,17 @@
+---
+title: "Market and stores"
+description: "Set ZIP code and store context for prices and stock."
+---
+
+InStockFetch covers Target's United States catalog. Prices are in USD.
+
+Prices and fulfillment can vary by location. Pass `zip` (five digits) and, where supported, `store_id` to choose the location context:
+
+| Parameter | Used by | Default |
+| --- | --- | --- |
+| `zip` | Search, category, product; required for store stock and store finder | `55403` |
+| `store_id` | Search, category, product | `1375` |
+
+Find store IDs with [`GET /v1/stores`](/api-reference/stores) and read one store with [`GET /v1/stores/{storeId}`](/api-reference/store). Store stock returns up to 20 nearby stores.
+
+Keep the same location context when comparing observations over time. Read [`/v1/capabilities`](https://instockfetch.com/v1/capabilities) for current markets and limits.
