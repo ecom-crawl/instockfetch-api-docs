@@ -70,6 +70,7 @@
             "pages": [
               "guides/store-stock",
               "guides/price-monitoring",
+              "guides/stock-watches",
               "guides/product-research",
               "guides/bulk-lookups",
               "guides/ai-agents"
@@ -89,6 +90,8 @@
               "api-reference/categories",
               "api-reference/autocomplete",
               "api-reference/product",
+              "api-reference/lookup",
+              "api-reference/prices",
               "api-reference/reviews",
               "api-reference/questions"
             ]
@@ -99,6 +102,15 @@
               "api-reference/availability",
               "api-reference/stores",
               "api-reference/store"
+            ]
+          },
+          {
+            "group": "Stock watches",
+            "pages": [
+              "api-reference/create-watch",
+              "api-reference/watches",
+              "api-reference/watch",
+              "api-reference/delete-watch"
             ]
           },
           {

@@ -1,0 +1,11 @@
+---
+title: "Look up a UPC or DPCI"
+description: "Find one Target item by barcode, shelf-tag number, or TCIN."
+openapi: "GET /v1/lookup"
+---
+
+Send exactly one of `upc`, `dpci`, or `tcin`. The response has the matching `tcin` and the full `product`.
+
+A TCIN, or an identifier we already know, costs one request. A UPC or DPCI that has to be searched first costs two. A lookup that finds nothing returns 404 and is free.
+
+Some items that Target sells can't be found by UPC or DPCI. A 404 does not mean Target doesn't sell the item. If you have the product page, use the TCIN after `/A-` in its URL.

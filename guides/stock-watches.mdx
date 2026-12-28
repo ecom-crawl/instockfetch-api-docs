@@ -1,0 +1,74 @@
+---
+title: "Watch stock and get emails"
+description: "Recheck a list of items on a schedule."
+---
+
+A stock watch rechecks a list of items at the 10 Target stores nearest a ZIP code. It emails you when an item goes in or out of stock at one of those stores. Stock watches need a paid plan.
+
+```bash
+curl -X POST https://instockfetch.com/v1/watches \
+  -H "API-KEY: $INSTOCKFETCH_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"LEGO restocks","items":["1006979448"],"zip":"55403","interval":"daily"}'
+```
+
+| Field | Value |
+| --- | --- |
+| `items` | 1 to 50 TCINs or target.com product URLs |
+| `zip` | 5-digit US ZIP code |
+| `interval` | `hourly`, `every_6_hours`, or `daily` (default) |
+| `name` | Optional, up to 80 characters |
+
+The response is the new watch. Before the first check, the results are `null`:
+
+```json
+{
+  "id": "3f0c1d52-8a47-4a55-9a3e-6d1b0c7e2f10",
+  "name": "LEGO restocks",
+  "zip": "55403",
+  "interval": "daily",
+  "blockedReason": null,
+  "createdAt": "2026-12-28T12:00:00+00:00",
+  "nextCheckAt": "2026-12-28T12:00:00+00:00",
+  "items": [
+    { "tcin": "1006979448", "lastCheckedAt": null, "error": null, "storesInStock": null, "storesChecked": null }
+  ],
+  "estimatedMonthlyUnits": 30
+}
+```
+
+After a check, `storesInStock` and `storesChecked` count the stores. `error` holds the reason if the latest check of that item failed.
+
+A workspace can have up to 10 watches. Creating another returns 409. To change a watch, delete it and create a new one.
+
+## Cost
+
+Each successful check of one item costs one request. Creating, listing, and deleting watches is free. Over a 30-day month:
+
+| Interval | 1 item | 50 items |
+| --- | ---: | ---: |
+| `daily` | 30 | 1,500 |
+| `every_6_hours` | 120 | 6,000 |
+| `hourly` | 720 | 36,000 |
+
+The response includes `estimatedMonthlyUnits` for your watch. Compare it with your [plan allowance](/concepts/units-and-billing) first, because watches share that allowance with your other requests.
+
+## Emails
+
+The first check records the starting stock and sends no email. After that, changes found in the same round are combined into one email. It goes to the member who created the API key, or to a workspace owner if that member has left.
+
+Checks run close to the schedule, not at an exact minute. Quantities and stock status are Target's estimates, so confirm before you travel.
+
+## Paused checks
+
+`blockedReason` shows why checks are on hold. It is `null` while they run.
+
+| Value | What to do |
+| --- | --- |
+| `out_of_units` | Wait for the next billing period or upgrade. |
+| `plan_required` | Subscribe to a paid plan. |
+| `no_api_key` | Create an API key. Checks run with the workspace's newest active key. |
+
+You get one email when a watch goes on hold. Checks resume within about 6 hours of the problem being fixed.
+
+Manage watches with [create](/api-reference/create-watch), [list](/api-reference/watches), [get](/api-reference/watch), and [delete](/api-reference/delete-watch).

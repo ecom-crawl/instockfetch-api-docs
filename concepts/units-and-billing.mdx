@@ -12,6 +12,12 @@ description: "Understand what consumes your allowance."
 
 One successful search page, category page, product lookup, stock check, review page, question page, or store lookup consumes one request. Cache hits and empty successful results also consume one. Failed requests and successful idempotent replays consume zero. Bulk lookups charge each successful item.
 
+Three features can cost more than one request:
+
+- [UPC and DPCI lookup](/api-reference/lookup): two when the identifier has to be searched first.
+- [Price by store](/api-reference/prices): one per store priced, 10 at most.
+- [Stock watches](/guides/stock-watches): one per item for each successful check.
+
 Plans have hard caps. Check [current pricing](https://instockfetch.com/pricing) before subscribing and [`GET /usage`](/api-reference/usage) for your workspace allowance. Account usage, request history, capabilities, and MCP discovery do not consume requests.
 
 The `X-InStockFetch-Usage-Units` response header records usage for REST data responses. Quota is shared by API keys and interfaces in the same workspace.

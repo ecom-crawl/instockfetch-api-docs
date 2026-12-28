@@ -13,9 +13,10 @@ Errors return `success: false` and an `errors` array. Each error has a numeric `
 | --- | --- |
 | 400 | Correct invalid parameters. |
 | 401 | Check your key and credential header. |
-| 403 | Check workspace access, plan, quota, or key scope. |
-| 404 | Check the TCIN, store ID, or job ID. |
-| 409 | Resolve the idempotency conflict or wait for the active bulk job. |
+| 402 | Not enough requests left for this call. |
+| 403 | Check workspace access, plan, or key scope. |
+| 404 | Check the TCIN, UPC, DPCI, store ID, ZIP code, job ID, or watch ID. |
+| 409 | Resolve the idempotency conflict, wait for the active bulk job, or delete a stock watch if you have 10. |
 | 410 | The bulk job expired; start a new one. |
 | 429 | Reduce request rate or concurrency; honor `Retry-After`. |
 | 502 / 503 / 504 | Check service status; retry only within a bounded budget. |

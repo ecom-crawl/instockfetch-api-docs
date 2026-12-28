@@ -1,0 +1,30 @@
+---
+title: "Compare prices by store"
+description: "Compare one item's price across ZIP codes or nearby stores."
+openapi: "GET /v1/prices/{tcin}"
+---
+
+Send exactly one of these:
+
+- `zips`: 2 to 10 ZIP codes separated by commas. The nearest store to each one is priced.
+- `zip`: one ZIP code. The nearest stores are priced, 5 by default. Set `limit` from 1 to 10. `limit` can't be combined with `zips`.
+
+```bash
+curl "https://instockfetch.com/v1/prices/50931686?zips=55403,10001,94103" \
+  -H "API-KEY: $INSTOCKFETCH_API_KEY"
+```
+
+## Cost
+
+Each store priced costs one request, 10 at most. ZIP codes that share a nearest store are priced and charged once. Stores that could not be checked, and the store search itself, are free. Your plan must have a request left for every store before pricing starts; otherwise the call returns 402 and costs nothing.
+
+## Read the result
+
+- `priceSource` is `store` for a store's own price, or `online` when Target returned its online price instead. Online prices are left out of `summary`.
+- `summary.priceDifference` is the gap between the lowest and highest store price. It is `null` when no store price was returned.
+- `unmatchedZips` lists ZIP codes where no store could be found.
+- A store that could not be checked has `error: "unavailable"`.
+
+Many items have only an online price, so there is nothing to compare. Prices are more likely to differ between cities, for groceries and household basics, than between nearby stores.
+
+A TCIN for a product with variations returns 400 with the child TCINs. Use one of those instead.
