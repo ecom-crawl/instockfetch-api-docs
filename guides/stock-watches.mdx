@@ -19,6 +19,26 @@ curl -X POST https://instockfetch.com/v1/watches \
 | `interval` | `hourly`, `every_6_hours`, or `daily` (default) |
 | `name` | Optional, up to 80 characters |
 
+The response is the new watch. Before the first check, the results are `null`:
+
+```json
+{
+  "id": "3f0c1d52-8a47-4a55-9a3e-6d1b0c7e2f10",
+  "name": "LEGO restocks",
+  "zip": "55403",
+  "interval": "daily",
+  "blockedReason": null,
+  "createdAt": "2026-12-28T12:00:00+00:00",
+  "nextCheckAt": "2026-12-28T12:00:00+00:00",
+  "items": [
+    { "tcin": "1006979448", "lastCheckedAt": null, "error": null, "storesInStock": null, "storesChecked": null }
+  ],
+  "estimatedMonthlyUnits": 30
+}
+```
+
+After a check, `storesInStock` and `storesChecked` count the stores. `error` holds the reason if the latest check of that item failed.
+
 A workspace can have up to 10 watches. Creating another returns 409. To change a watch, delete it and create a new one.
 
 ## Cost
