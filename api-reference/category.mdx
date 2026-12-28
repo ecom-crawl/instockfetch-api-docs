@@ -4,3 +4,5 @@ openapi: "GET /v1/category"
 ---
 
 One successful page consumes one request. Find category IDs with [the category tree](/api-reference/categories).
+
+Set `clearance=true` to return only the items Target marks as clearance online. Prices are Target's online prices, even when you send a `store_id`. In-store clearance is not included, and some categories have no clearance items.

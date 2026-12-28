@@ -31,11 +31,13 @@ For other clients, use the endpoint with `Authorization: Bearer` or `API-KEY`. K
 | `search_target_products` | Search products by keyword |
 | `browse_target_category` | Browse a category |
 | `get_target_product` | Product details by TCIN |
+| `lookup_target_item` | Product details by UPC, DPCI, or TCIN |
+| `compare_target_store_prices` | One item's price in several ZIP codes or nearby stores |
 | `check_target_store_stock` | Stock at nearby stores |
 | `get_target_product_reviews` | Product reviews |
 | `find_target_stores` | Stores near a ZIP code |
 
-Each successful tool call consumes one request. Discovery consumes zero. Read `structuredContent` for the full result, since the text summary is bounded.
+Most successful tool calls consume one request. A UPC or DPCI lookup can consume two, and a price comparison consumes one per store. Discovery consumes zero. Read `structuredContent` for the full result, since the text summary is bounded.
 
 Install the skill:
 
