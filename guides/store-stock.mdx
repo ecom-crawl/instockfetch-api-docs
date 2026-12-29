@@ -1,6 +1,6 @@
 ---
 title: "Check local store stock"
-description: "Find nearby stores that have a product available."
+description: "Check which Target stores near a ZIP code have a product in stock, read the estimated quantity at each store, and know the limits of the data."
 ---
 
 ```bash
@@ -15,3 +15,8 @@ The response lists up to `limit` nearby stores (maximum 20) with their stock sta
 Quantities are available-to-promise estimates capped at 10 per store. Present them as "about" or "up to" figures, and tell users to confirm with the store before travelling. Stock data is cached for up to 15 minutes, so checking more often than that returns the same observation and still consumes a request.
 
 Find store IDs and addresses with [`GET /v1/stores`](/api-reference/stores).
+
+## Related
+
+- [Target stock checker](https://instockfetch.com/tools/target-stock-checker): check one item in your browser for free.
+- [Target stock API](https://instockfetch.com/apis/target-stock-api): what the endpoint returns, with live examples.
