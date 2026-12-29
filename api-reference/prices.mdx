@@ -1,6 +1,6 @@
 ---
 title: "Compare prices by store"
-description: "Compare one item's price across ZIP codes or nearby stores."
+description: "Compare one Target item's current and regular price across up to 10 stores or ZIP codes, with the lowest price and the difference between stores."
 openapi: "GET /v1/prices/{tcin}"
 ---
 
@@ -28,3 +28,5 @@ Each store priced costs one request, 10 at most. ZIP codes that share a nearest 
 Many items have only an online price, so there is nothing to compare. Prices are more likely to differ between cities, for groceries and household basics, than between nearby stores.
 
 A TCIN for a product with variations returns 400 with the child TCINs. Use one of those instead.
+
+See the [Target price by store API](https://instockfetch.com/apis/target-store-price-api) page for use cases and a live example.

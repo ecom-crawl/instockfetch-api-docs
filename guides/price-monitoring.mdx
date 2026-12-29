@@ -1,6 +1,6 @@
 ---
 title: "Monitor prices and restocks"
-description: "Track observations with a bounded request budget."
+description: "Track Target prices and restocks on a schedule: choose what to store, how often to check, and how to compare results without wasting requests."
 ---
 
 Choose a fixed list of TCINs, a ZIP code, and a schedule. On each run, call [`GET /v1/product/{tcin}`](/api-reference/product) for price or [`GET /v1/availability/{tcin}`](/api-reference/availability) for stock. To compare one item across cities, use [`GET /v1/prices/{tcin}`](/api-reference/prices). For restock emails without your own scheduler, use a [stock watch](/guides/stock-watches). Store each observation with TCIN, price, location context, and retrieval time.
@@ -8,3 +8,8 @@ Choose a fixed list of TCINs, a ZIP code, and a schedule. On each run, call [`GE
 Use a fresh idempotency key for each scheduled observation; reuse it only if retrying that observation. Set an explicit daily budget before adding products. Product data is cached for up to an hour and stock for up to 15 minutes, so polling faster than that returns repeated observations.
 
 Compare like-for-like observations. A missing product or a failed request does not prove a price change or a sell-out. Send alerts from your own application after applying your own rules. Use [bulk lookups](/guides/bulk-lookups) to check up to 20 TCINs in one job.
+
+## Related
+
+- [Target price checker](https://instockfetch.com/tools/target-price-checker): check current prices in your browser for free.
+- [Target price monitoring](https://instockfetch.com/solutions/price-monitoring): how teams build price tracking with the API.

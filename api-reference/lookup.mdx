@@ -1,6 +1,6 @@
 ---
 title: "Look up a UPC or DPCI"
-description: "Find one Target item by barcode, shelf-tag number, or TCIN."
+description: "Find one Target item by UPC barcode, DPCI shelf-tag number or TCIN, and get its full product detail, including price, brand and specifications."
 openapi: "GET /v1/lookup"
 ---
 
@@ -9,3 +9,5 @@ Send exactly one of `upc`, `dpci`, or `tcin`. The response has the matching `tci
 A TCIN, or an identifier we already know, costs one request. A UPC or DPCI that has to be searched first costs two. A lookup that finds nothing returns 404 and is free.
 
 Some items that Target sells can't be found by UPC or DPCI. A 404 does not mean Target doesn't sell the item. If you have the product page, use the TCIN after `/A-` in its URL.
+
+See the [Target UPC lookup API](https://instockfetch.com/apis/target-upc-lookup-api) page for use cases and a live example.
